@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billing Details</title>
+
+    <link rel="stylesheet" href="checkout.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- 💳 PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html">Contact Us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="count" class="cart-count"></span>
+          </a>
+
+          <!-- Profile Icon-->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+        </div>
+
+        <!-- Dropdown menu -->
+        <div id="profile-dropdown" class="profile-wrapper">
+          <!-- Content will be filled dynamically by JS -->
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results in search bar-->
+    <p id="noResultMsg" style="text-align: center; display: none"></p>
+
+    <div class="checkout-container">
+      <!--Billing Details-->
+      <form class="billing-form">
+        <h2>Billing details</h2>
+        <label>Full name:</label>
+        <input type="text" placeholder="E.g, Bailey Coward" required />
+        <label>Street address:</label>
+        <input
+          type="text"
+          placeholder="House number and street name"
+          required
+        />
+        <input type="text" placeholder="Apartment, suite, etc. (optional)" />
+        <label>Town / City:</label>
+        <input type="text" placeholder="New York, USA" required />
+        <label>Pin code:</label>
+        <input type="text" placeholder="10001" required />
+        <label>Phone:</label>
+        <input type="text" placeholder="+1 212 555 0123" required />
+        <label>Email address:</label>
+        <input type="email" placeholder="bailycoward12@gmail.com" required />
+      </form>
+
+      <!--Order summary-->
+      <div class="order-summary">
+        <div class="delivery-type">
+          <h3>Delivery type:</h3>
+          <label><input type="radio" name="delivery" checked /> Delivery</label>
+          <label><input type="radio" name="delivery" /> Pickup by me</label>
+        </div>
+
+        <div class="delivery-schedule">
+          <h3>Delivery schedule type:</h3>
+          <label
+            ><input type="radio" name="schedule" checked /> Today delivery /
+            Pickup</label
+          >
+        </div>
+
+        <div class="pickup-time">
+          <h3>Delivery / Pickup time:</h3>
+          <select>
+            <option>10:30 am</option>
+            <option>11:00 am</option>
+            <option>12:00 pm</option>
+            <option>2:00 pm</option>
+            <option>3:00 pm</option>
+            <option>4:30 pm</option>
+            <option>5:00 pm</option>
+            <option>6:30 pm</option>
+            <option>8:00 pm</option>
+            <option>9:30 pm</option>
+            <option>10:30 pm</option>
+          </select>
+        </div>
+
+        <div class="order-box">
+          <h2>Your Order</h2>
+          <table id="orderTable">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Subtotal</strong></td>
+                <td id="orderSubtotal">$0.00</td>
+              </tr>
+              <tr>
+                <td><strong>Total</strong></td>
+                <td id="orderTotal"><strong>$0.00</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div id="paypal-button-container" style="margin-top: 20px"></div>
+
+        <div class="order-privacy-box">
+          <p>
+            Your personal data will be used to process your order, support your
+            experience throughout this website, and for other purposes described
+            in our
+            <a href="#" class="privacy-link">privacy policy</a>.
+          </p>
+
+          <div class="payment-option">
+            <h3>Choose payment method</h3>
+
+            <label>
+              <input type="radio" name="payment" value="cod" checked />
+              Cash on Delivery
+            </label>
+
+            <label>
+              <input type="radio" name="payment" value="gcash" />
+              GCash
+            </label>
+
+            <label>
+              <input type="radio" name="payment" value="maya" />
+              Maya
+            </label>
+
+            <label>
+              <input type="radio" name="payment" value="bank" />
+              Bank
+            </label>
+
+            <!-- GCash info -->
+            <div id="gcash-details" class="payment-info" style="display: none">
+              <p>
+                📱 Send payment to
+                <strong>0912 345 6789 (FoodEase GCash)</strong>
+              </p>
+              <p>
+                After payment, upload your proof of payment on the confirmation
+                page.
+              </p>
+            </div>
+
+            <!-- Maya info -->
+            <div id="maya-details" class="payment-info" style="display: none">
+              <p>
+                💳 Send payment to
+                <strong>0917 987 6543 (FoodEase Maya)</strong>
+              </p>
+              <p>
+                After payment, upload your proof of payment on the confirmation
+                page.
+              </p>
+            </div>
+
+            <!-- Bank transfer info -->
+            <div id="bank-details" class="payment-info" style="display: none">
+              <p>🏦 Bank Name: <strong>BDO</strong></p>
+              <p>Account Name: <strong>FoodEase Company</strong></p>
+              <p>Account Number: <strong>1234-5678-9101</strong></p>
+              <p>Upload your deposit slip after payment.</p>
+            </div>
+
+            <!-- PayPal button container -->
+            <div
+              id="paypal-button-container"
+              class="payment-info"
+              style="display: none"
+            ></div>
+          </div>
+
+          <!-- Optional fallback -->
+          <button class="place-order-btn" id="cod-btn" type="button">
+            Place order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="checkout.js"></script>
+  </body>
+</html>

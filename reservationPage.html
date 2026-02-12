@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservation Page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #fff;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-height: 100px;
+        background: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        padding: 10px 60px;
+      }
+      .logo img {
+        width: 200px;
+        height: auto;
+      }
+      .nav-links {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #000;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-bottom: 8px;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        background-color: #b12c00;
+        height: 2px;
+        transition: width 0.3s ease;
+        -webkit-transition: width 0.3s ease;
+        -moz-transition: width 0.3s ease;
+        -ms-transition: width 0.3s ease;
+        -o-transition: width 0.3s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #b12c00;
+      }
+      /* hover or active state */
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+      .icons-container,
+      .icons-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .icons-btn a {
+        color: #000;
+        text-decoration: none;
+        font-size: 1.3rem;
+        padding: 0 8px;
+        cursor: pointer;
+        position: relative;
+        display: inline-block;
+        transition: color 0.3s ease;
+        padding-bottom: 8px;
+      }
+      .icons-btn a::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -6px;
+        transform: translateX(-50%);
+        width: 0;
+        height: 5px;
+        border-radius: 50%;
+        background-color: #b12c00;
+        transition: width 0.3s ease;
+      }
+      .icons-btn a:hover::after {
+        width: 5px;
+      }
+      .icon-btn {
+        position: relative;
+      }
+      .cart-count {
+        position: absolute;
+        top: -12px;
+        left: -4px;
+        background: red;
+        color: #fff;
+        font-size: 12px;
+        padding: 4px 6px;
+        border-radius: 50%;
+        font-weight: bold;
+        display: none;
+        pointer-events: none;
+      }
+      /* Search bar */
+      .search-container {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        padding: 4px 10px;
+        width: 300px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      .search-container .icon-btn {
+        border: none;
+        background: none;
+        color: #333;
+        cursor: pointer;
+        margin-left: 5px;
+        font-size: 1rem;
+      }
+
+      #searchInput {
+        border: none;
+        outline: none;
+        padding: 6px;
+        flex: 1;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+      /* Profile Icon */
+      .profile-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+      #profile-dropdown {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 25px;
+        background: #fff;
+        color: #000;
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        min-width: 200px;
+        z-index: 100;
+        text-align: left;
+      }
+      #profile-dropdown a::after,
+      #profile-dropdown a:hover::after {
+        content: none !important; /* disable the hover dot */
+      }
+      .reservation-page {
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .reservation-container {
+        width: 100%;
+        max-width: 550px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .sub-text {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #555;
+        font-size: 15px;
+      }
+
+      .booking-form .form-group {
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .booking-form input,
+      .booking-form select,
+      .booking-form textarea {
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .booking-form textarea {
+        height: 100px;
+        resize: none;
+      }
+
+      .submit-btn {
+        background: #ff4d4d;
+        color: white;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .submit-btn:hover {
+        background: #e63e3e;
+      }
+
+      @media (max-width: 1024px) {
+        header {
+            padding: 10px 20px;
+        }
+        .nav-links {
+            display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+  header {
+    padding: 10px 20px;
+  }
+  .nav-links, .search-container {
+    display: none;
+  }
+
+  .logo img {
+    width: 150px;
+  }
+
+  .icons-container {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 10px 20px;
+  }
+
+  .logo img {
+    width: 140px;
+  }
+
+  .icons-btn a {
+    font-size: 1.1rem;
+  }
+
+  .reservation-container {
+    padding: 20px;
+  }
+
+  .submit-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html" class="active">Contact us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn"
+            ><i class="fa-solid fa-cart-shopping"></i>
+            <span id="count" class="cart-count"></span
+          ></a>
+
+          <!--Profile Icon-->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+
+          <!-- Dropdown menu -->
+          <div id="profile-dropdown" class="profile-wrapper">
+            <!-- Content will be filled dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results-->
+    <p
+      id="noResultMsg"
+      style="text-align: center; margin: 20px auto; display: none"
+    >
+      🔍 No results found.
+    </p>
+
+    <section class="reservation-page">
+      <div class="reservation-container">
+        <h1>Book a Table</h1>
+        <p class="sub-text">
+          Reserve your dining experience at
+          <b style="color: #b12c00">FoodEase</b>!<br />
+          Fill out the form below and we’ll confirm your table shortly.
+        </p>
+
+        <form
+          action="https://formspree.io/f/xgvryelw"
+          method="POST"
+          class="booking-form"
+        >
+          <div class="form-group">
+            <label>Your Name</label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Your Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="date" required />
+          </div>
+
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" name="time" required />
+          </div>
+
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select name="guests" required>
+              <option value="">Select</option>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6+ Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Additional Requests</label>
+            <textarea
+              name="message"
+              placeholder="Any special requests? (optional)"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Confirm Reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* Search Bar Functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+
+      /*For cart Icon */
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("count");
+        const count = parseInt(localStorage.getItem("cartCount")) || 0;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+          cartCount.style.display = count > 0 ? "inline-block" : "none";
+        }
+      });
+    </script>
+  </body>
+</html>

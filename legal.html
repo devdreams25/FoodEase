@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legal Notice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="legal.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html">Contact us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn"
+            ><i class="fa-solid fa-cart-shopping"></i
+            ><span id="count" class="cart-count"></span
+          ></a>
+
+          <!--Profile Icon-->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+
+          <!-- Dropdown menu -->
+          <div id="profile-dropdown" class="profile-wrapper">
+            <!-- Content will be filled dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results in search bar-->
+    <p id="noResultMsg" style="text-align: center; display: none"></p>
+
+    <main>
+      <div class="container">
+        <div class="headline">
+          <h1>Legal Notice</h1>
+          <p class="date"><strong>Last updated:</strong> November, 2025</p>
+          <p>
+            Welcome to <span class="logoname">FoodEase</span>. By using this
+            website, you agree to the following legal notices, disclaimers, and
+            terms. These statements are designed to protect both you and
+            FoodEase.
+          </p>
+        </div>
+
+        <div class="content">
+          <ol type="1">
+            <!--First Number-->
+            <li>
+              General Legal Disclaimer
+              <p>
+                The information provided on
+                <span class="logoname">FoodEase</span> is for general
+                informational purposes only. While we make every effort to
+                ensure accurate and updated content, we make no guarantees
+                regarding completeness, accuracy, reliability, suitability, or
+                availability of any information on the website.
+              </p>
+              <p>
+                Your use of the website and reliance on any information is
+                entirely at your own risk.
+              </p>
+            </li>
+            <!--Second Number-->
+            <li>
+              Website Legal Notice
+              <p>
+                <span class="logoname">FoodEase</span> is owned and operated by
+                <strong>FoodEase Digital Services</strong>.<br />
+                All content, materials, and services provided on this website
+                are owned by FoodEase unless otherwise stated.
+              </p>
+              <p>
+                You agree not to copy, distribute, alter, or reproduce any
+                materials from this website without written permission.
+              </p>
+              <p>
+                FoodEase reserves the right to modify, remove, or update content
+                at any time, with or without notice.
+              </p>
+            </li>
+            <!--Third Number-->
+            <li>
+              Copyright Notice
+              <p>
+                All content on FoodEase—including text, images, graphics, logos,
+                icons, and website design—is protected under applicable
+                copyright and intellectual property laws.
+              </p>
+              <p>
+                <strong>&copy; FoodEast 2025</strong> — All Rights Reserved.
+              </p>
+              <p>
+                Unauthorized use, reproduction, or distribution of any content
+                is strictly prohibited.
+              </p>
+            </li>
+            <!--Fourth Number-->
+            <li>
+              Liability Disclaimer
+              <p>
+                FoodEase, its owners, affiliates, and team members are not
+                liable for:
+              </p>
+              <ul>
+                <li>Any errors, omissions, or inaccuracies on the website</li>
+                <li>
+                  Any damages or losses of any kind resulting from your use of
+                  the website
+                </li>
+                <li>
+                  Any issues caused by third-party services, payment processors,
+                  or delivery partners
+                </li>
+              </ul>
+              <p>
+                <strong
+                  ><span class="logoname">FoodEase</span> is not liable for any
+                  damages that may occur to you as a result of your misuse of
+                  our website.</strong
+                >
+              </p>
+              <p>
+                Your access and use of FoodEase is at your own discretion and
+                risk.
+              </p>
+            </li>
+            <!--Fifth Number-->
+            <li>
+              Health & Allergen Disclaimer
+              <p>FoodEase provides general food information; however:</p>
+              <ul>
+                <li>Ingredients may vary depending on preparation</li>
+                <li>Allergens may not be fully listed</li>
+                <li>
+                  Food may contain traces of common allergens (e.g., nuts,
+                  dairy, soy, seafood)
+                </li>
+                <li>Nutritional values are approximations only</li>
+              </ul>
+              <p>
+                FoodEase is <strong>not responsible</strong> for allergic
+                reactions or health issues caused by consuming items ordered
+                through the platform.
+              </p>
+              <p>
+                If you have allergies or medical conditions, please consult the
+                restaurant or food provider directly before consuming any
+                product.
+              </p>
+            </li>
+            <!--Six Number-->
+            <li>
+              Content Accuracy Disclaimer
+              <p>
+                FoodEase aims to keep all food descriptions, menus, prices, and
+                details accurate. However:
+              </p>
+              <ul>
+                <li>Listings may change without notice</li>
+                <li>Photos are for illustration purposes only</li>
+                <li>Restaurants may alter ingredients</li>
+                <li>Availability may vary</li>
+              </ul>
+              <p>
+                We do <strong>not guarantee</strong> that any information on the
+                website is error-free, current, or complete.
+              </p>
+            </li>
+            <!--Seven Number-->
+            <li>
+              External Links Disclaimer
+              <p>
+                FoodEase may contain links to third-party websites or services.
+                These links are provided for convenience only.
+              </p>
+              <p>
+                FoodEase does not control, endorse, or assume responsibility
+                for:
+              </p>
+              <ul>
+                <li>External website content</li>
+                <li>Privacy practices</li>
+                <li>Security</li>
+                <li>Accuracy or reliability</li>
+                <li>Any damage or loss caused by visiting external sites</li>
+              </ul>
+              <p>You access external websites at your own risk.</p>
+            </li>
+            <!--Eight Number-->
+            <li>
+              No Professional Advice
+              <p>
+                Information provided on FoodEase should <strong>not</strong> be
+                considered:
+              </p>
+              <ul>
+                <li>Medical advice</li>
+                <li>Legal advice</li>
+                <li>Nutritional guidance</li>
+                <li>Professional recommendations</li>
+              </ul>
+              <p>
+                Always consult a qualified professional for advice tailored to
+                your situation.
+              </p>
+            </li>
+            <!--Nine Number-->
+            <li>
+              “All Rights Reserved”
+              <p>
+                All content, branding, and materials on FoodEase are protected.
+              </p>
+              <small
+                ><strong>© FoodEase 2025 — All Rights Reserved.</strong></small
+              >
+              <p>
+                No part of this website may be copied, reproduced, or
+                transmitted in any form without written permission.
+              </p>
+            </li>
+
+            <!--Ten Number-->
+            <li>
+              Contact Information
+              <p>
+                For legal inquiries or questions regarding this page, contact us
+                at:
+              </p>
+              <p class="email">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="#">support@foodease.com</a>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!--Footer Section-->
+      <section>
+        <footer class="footer-section">
+          <div class="footer-container">
+            <div class="foodeast-infos">
+              <img src="footerlogo.png" alt="FoodEase Logo" />
+              <div class="subtext-footer">
+                <p>
+                  Delicious meals made easy — order your favorites in just a few
+                  clicks.
+                </p>
+              </div>
+            </div>
+            <div class="links">
+              <h3>Quick Links:</h3>
+              <div class="q-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="contactUs.html">Contact</a>
+              </div>
+            </div>
+            <div class="socmed">
+              <h3>Follow Us:</h3>
+              <div class="socm-links">
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank">Twitter</a>
+                <a href="https://www.instagram.com" target="_blank"
+                  >Instagram</a
+                >
+              </div>
+            </div>
+            <div class="subscription">
+              <h3>Get Juicy Offers Straight To Your Inbox</h3>
+              <p>Subscribe to receive our weekly menu every Monday</p>
+              <form>
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="Type your Email address here"
+                />
+                <button><i class="fa-solid fa-arrow-right"></i></button>
+              </form>
+            </div>
+          </div>
+          <div class="legal-support">
+            <div class="copyright">
+              <p>
+                © 2025
+                <span style="color: #b12c00; font-weight: bold">FoodEase</span>.
+                All rights reserved.
+              </p>
+            </div>
+            <div class="legal-links">
+              <a href="privacyPolicy.html">Privacy Policy</a>
+              <a href="TermsofUse.html">Terms of Use</a>
+              <a href="sales&Refund.html">Sales and Refunds</a>
+              <a href="legal.html">Legal</a>
+              <a href="userGuides.html">User Guides</a>
+            </div>
+          </div>
+        </footer>
+    </main>
+
+    <script>
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* Search Bar Functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+
+      /*For cart Icon */
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("count");
+        const count = parseInt(localStorage.getItem("cartCount")) || 0;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+          cartCount.style.display = count > 0 ? "inline-block" : "none";
+        }
+      });
+    </script>
+  </body>
+</html>

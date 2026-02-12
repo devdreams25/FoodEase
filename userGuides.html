@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Guides</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="userGuides.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html">Contact us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn"
+            ><i class="fa-solid fa-cart-shopping"></i
+            ><span id="count" class="cart-count"></span
+          ></a>
+
+          <!--Profile Icon-->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+
+          <!-- Dropdown menu -->
+          <div id="profile-dropdown" class="profile-wrapper">
+            <!-- Content will be filled dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results in search bar-->
+    <p id="noResultMsg" style="text-align: center; display: none"></p>
+
+    <main>
+      <div class="container">
+        <div class="headline">
+          <h1>FoodEase User Guide</h1>
+          <p>
+            Welcome to <span class="logoname">FoodEase</span>! This guide will
+            help you navigate our website and make the most of its features.
+          </p>
+        </div>
+
+        <div class="content">
+          <ol type="1">
+            <!--First Number-->
+            <li>
+              Getting Started
+              <p><strong>1.1 Creating an Account</strong></p>
+              <ol class="instructions" type="1">
+                <li>
+                  Click on the <strong>Sign Up</strong> button at the top-right
+                  corner of the homepage.
+                </li>
+                <li>
+                  Fill in your details:
+                  <strong>Name, Email, and Password</strong>.
+                </li>
+                <li>Click <strong>Register</strong>.</li>
+                <li>
+                  Verify your email by clicking the link sent to your inbox.
+                </li>
+              </ol>
+              <p><strong>1.2 Logging In</strong></p>
+              <ol class="instructions" type="1">
+                <li>Click on the <strong>Login</strong> button.</li>
+                <li>Enter your <strong>email and password</strong>.</li>
+                <li>Click <strong>Sign In</strong>.</li>
+                <li>
+                  If you forgot your password, click
+                  <strong>Forgot Password</strong> and follow the instructions.
+                </li>
+              </ol>
+            </li>
+            <!--Second Number-->
+            <li>
+              Browsing Food Items
+              <p><strong>2.1 Search Function</strong></p>
+              <ul>
+                <li>
+                  Use the <strong>search bar</strong> at the top to find food
+                  items.
+                </li>
+                <li>Type the name of a dish, cuisine, or ingredient.</li>
+                <li>
+                  Press <strong>Enter</strong> or click the
+                  <strong>Search</strong> button.
+                </li>
+                <li>
+                  If no results appear, a
+                  <strong>“No results found”</strong> message will be displayed.
+                </li>
+              </ul>
+              <p><strong>2.2 Categories</strong></p>
+              <p>
+                Navigate to <strong>Categories</strong> in the menu to explore:
+              </p>
+              <ul>
+                <li>Appetizers</li>
+                <li>Main Courses</li>
+                <li>Desserts</li>
+                <li>Drinks</li>
+              </ul>
+            </li>
+            <!--Third Number-->
+            <li>
+              Placing an Order
+              <p><strong>3.1 Adding Items to Cart</strong></p>
+              <ol class="instructions" type="1">
+                <li>
+                  Browse items and click <strong>Add to Cart</strong> for the
+                  items you want.
+                </li>
+                <li>
+                  You can adjust the <strong>quantity</strong> before checkout.
+                </li>
+              </ol>
+              <p><strong>3.2 Viewing Cart</strong></p>
+              <ul>
+                <li>
+                  Click on the <strong>Cart</strong> icon to review your
+                  selected items.
+                </li>
+                <li>Edit quantities or remove items as needed.</li>
+              </ul>
+              <p><strong>3.3 Checkout</strong></p>
+              <ol class="instructions" type="1">
+                <li>Click <strong>Proceed to Checkout</strong>.</li>
+                <li>Enter your <strong>delivery details</strong>.</li>
+                <li>Choose a <strong>payment method</strong>.</li>
+                <li>
+                  Confirm your order by clicking <strong>Place Order</strong>.
+                </li>
+              </ol>
+            </li>
+            <!--Fourth Number-->
+            <li>
+              Order Tracking
+              <ul>
+                <li>Go to <strong>My Orders</strong> in your profile.</li>
+                <li>
+                  Track your order status:
+                  <strong>Processing, On the Way, Delivered</strong>.
+                </li>
+                <li>Estimated delivery times are provided for each order.</li>
+              </ul>
+            </li>
+            <!--Fifth Number-->
+            <li>
+              Account Management
+              <p><strong>5.1 Editing Profile</strong></p>
+              <ul>
+                <li>
+                  Access <strong>Profile Settings</strong> from the top-right
+                  menu.
+                </li>
+                <li>
+                  Update
+                  <strong>name, email, password, and delivery address</strong>.
+                </li>
+              </ul>
+              <p><strong>5.2 Viewing Order History</strong></p>
+              <ul>
+                <li>
+                  Navigate to <strong>My Orders</strong> to view past orders and
+                  receipts.
+                </li>
+              </ul>
+            </li>
+            <!--Six Number-->
+            <li>
+              Contact & Support
+              <p>For inquiries, reach out via:</p>
+              <div class="icons-info">
+                <p>
+                  <i class="fa-solid fa-envelope"></i>
+                  <a href="#">support@foodease.com</a>
+                </p>
+                <p><i class="fa-solid fa-phone"></i> +1 555-010-1234</p>
+              </div>
+              <p>
+                Our support team is available
+                <strong>Monday to Friday, 9 AM – 6 PM</strong>.
+              </p>
+            </li>
+            <!--Seven Number-->
+            <li>
+              FAQs
+              <p>
+                <strong>Q:</strong> How can I cancel an order?<br />
+                <strong>A:</strong> Orders can be canceled from
+                <strong>My Orders</strong> within 10 minutes of placing them.
+              </p>
+              <p>
+                <strong>Q:</strong> Can I change my delivery address after
+                placing an order?<br />
+                <strong>A:</strong> Unfortunately, address changes are not
+                allowed after checkout.
+              </p>
+              <p>
+                <strong>Q:</strong> What payment methods are accepted?<br />
+                <strong>A:</strong> Credit/Debit cards, PayPal, and select
+                e-wallets.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!--Footer Section-->
+      <section>
+        <footer class="footer-section">
+          <div class="footer-container">
+            <div class="foodeast-infos">
+              <img src="footerlogo.png" alt="FoodEase Logo" />
+              <div class="subtext-footer">
+                <p>
+                  Delicious meals made easy — order your favorites in just a few
+                  clicks.
+                </p>
+              </div>
+            </div>
+            <div class="links">
+              <h3>Quick Links:</h3>
+              <div class="q-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="contactUs.html">Contact</a>
+              </div>
+            </div>
+            <div class="socmed">
+              <h3>Follow Us:</h3>
+              <div class="socm-links">
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank">Twitter</a>
+                <a href="https://www.instagram.com" target="_blank"
+                  >Instagram</a
+                >
+              </div>
+            </div>
+            <div class="subscription">
+              <h3>Get Juicy Offers Straight To Your Inbox</h3>
+              <p>Subscribe to receive our weekly menu every Monday</p>
+              <form>
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="Type your Email address here"
+                />
+                <button><i class="fa-solid fa-arrow-right"></i></button>
+              </form>
+            </div>
+          </div>
+          <div class="legal-support">
+            <div class="copyright">
+              <p>
+                © 2025
+                <span style="color: #b12c00; font-weight: bold">FoodEase</span>.
+                All rights reserved.
+              </p>
+            </div>
+            <div class="legal-links">
+              <a href="privacyPolicy.html">Privacy Policy</a>
+              <a href="TermsofUse.html">Terms of Use</a>
+              <a href="sales&Refund.html">Sales and Refunds</a>
+              <a href="legal.html">Legal</a>
+              <a href="userGuides.html">User Guides</a>
+            </div>
+          </div>
+        </footer>
+    </main>
+
+    <script>
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* Search Bar Functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+
+      /*For cart Icon */
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("count");
+        const count = parseInt(localStorage.getItem("cartCount")) || 0;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+          cartCount.style.display = count > 0 ? "inline-block" : "none";
+        }
+      });
+    </script>
+  </body>
+</html>

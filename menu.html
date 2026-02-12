@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="menu.css">
+        <title>Menu</title>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <div class="logo">
+                    <a href="index.html"><img src="logo.png" alt="FoodEase Logo"></a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="menu.html" class="active">Menu</a>
+                    <a href="contactUs.html">Contact us</a>
+                </nav>
+                <div class="icons-container">
+                    <div class="icons-btn">
+                        <!-- Search bar -->
+                     <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Search...">
+                        <button type="button" class="icon-btn">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                     </div>
+                        
+                        <a href="cart.html" class="icon-btn"><i class="fa-solid fa-cart-shopping"></i><span id="count" class="cart-count"></span></a> <!-- Cart Icon -->
+
+                        <a href="#" class="icon-btn" id="profile-icon"><i class="fa-solid fa-user"></i></a> <!--Profile Icon-->
+
+                        <!-- Dropdown menu -->
+                         <div id="profile-dropdown" class="profile-wrapper">
+                            <!-- Content will be filled dynamically by JS -->
+                        </div>
+                    </div>
+                    <div class="menu-toggle" id="menuToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!--Message for No results in search bar-->
+            <p id="noResultMsg" style="text-align: center; display: none;"></p>
+
+            <div class="menu-container">
+                <!--Sidebar-->
+                <aside class="sidebar" id="sidebar">
+                    <span class="close-btn" id="closeBtn">&times;</span>
+                    <h3>Our menu</h3>
+                    <div class="menu-category">
+                        <button class="menu-btn active" data-category="burger">Burger</button>
+                        <hr>
+                        <button class="menu-btn" data-category="pizza">Pizza</button>
+                        <hr>
+                        <button class="menu-btn" data-category="wine">Wine</button>
+                        <hr>
+                        <button class="menu-btn" data-category="healthy">Healthy</button>
+                        <hr>
+                        <button class="menu-btn" data-category="coffee">Coffee</button>
+                        <hr>
+                        <button class="menu-btn" data-category="dish">Dish</button>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="https:///www.facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://www.instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </aside>
+
+                <main class="menu-content">
+                    <h2 id="menuTitle"></h2>
+
+                    <div class="menu-items">
+                        <!--Burger Menu-->
+                        <!--Burger 1-->
+                        <div class="item" data-category="burger" data-name="Big Beef Burger"
+                        data-price="8.99"
+                        data-image="https://img.freepik.com/premium-photo/melting-cheeseburger_333547-8582.jpg"
+                        data-extra="Extra Cheese, Crispy Bacon, Caramelized Onions">
+                            <div class="menu-image">
+                                <img src="https://img.freepik.com/premium-photo/melting-cheeseburger_333547-8582.jpg" alt="Big Beef Burger">
+                            </div>
+                            <div class="menu-details">
+                                <div class="headline">
+                                    <h2>Big Beef Burger</h2>
+                                    <p class="price">$8.99</p>
+                                </div>
+                                <p class="desc">Juicy patty with veggies and melted cheese — big flavor in every bite.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Burger 2-->
+                        <div class="item" data-category="burger" data-name="Classic Beef Burger"
+                        data-price="6.99"
+                        data-image="https://ordermeal.blob.core.windows.net/omc/media/food/26/veggie-burger-1c4d0774d9.jpg"
+                        data-extra="Extra Cheese, Pickles, Grilled Onions">
+                            <div class="menu-image">
+                                <img src="https://ordermeal.blob.core.windows.net/omc/media/food/26/veggie-burger-1c4d0774d9.jpg" alt="Classic Beef Burger">
+                            </div>
+                            <div class="menu-details">
+                                <div class="headline">
+                                    <h2>Classic Beef Burger</h2>
+                                    <p class="price">$6.99</p>
+                                </div>
+                                <p class="desc">Juicy beef patty with lettuce, tomato, and cheese — simple and delicious.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Burger 3-->
+                        <div class="item" data-category="burger" data-name="Cheesy Chicken Burger"
+                        data-price="7.49"
+                        data-image="https://trentapizza.co.uk/wp-content/uploads/2016/07/Buffalo-Chicken-Burger.jpg"
+                        data-extra="Extra Cheese, Bacon, Avocado Slices">
+                            <div class="menu-image">
+                                <img src="https://trentapizza.co.uk/wp-content/uploads/2016/07/Buffalo-Chicken-Burger.jpg" alt="Cheesy Chicken Burger">
+                            </div>
+                            <div class="menu-details">
+                                <div class="headline">
+                                    <h2>Cheesy Chicken Burger</h2>
+                                    <p class="price">$7.49</p>
+                                </div>
+                                <p class="desc">Crispy chicken fillet with melted cheese and creamy mayo.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Burger 4-->
+                        <div class="item" data-category="burger" data-name="Bacon BBQ Burger"
+                        data-price="8.49"
+                        data-image="https://img.freepik.com/premium-photo/bacon-wrapped-bbq-burger_1170794-4255.jpg"
+                        data-extra="Extra Bacon, Cheddar Cheese, Onion Rings">
+                            <div class="menu-image">
+                                <img src="https://img.freepik.com/premium-photo/bacon-wrapped-bbq-burger_1170794-4255.jpg" alt="Bacon BBQ Burger">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Bacon BBQ Burger</h2>
+                                <p class="price">$8.49</p>
+                                <p class="desc">Smoky bacon, tangy BBQ sauce, and melted cheddar goodness.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Burger 5-->
+                        <div class="item" data-category="burger" data-name="Double Patty Deluxe"
+                        data-price="9.99"
+                        data-image="https://img.freepik.com/premium-photo/double-patty-burger-with-spicy-pepper_1179130-241647.jpg"
+                        data-extra="Extra Cheese, Bacon, Grilled Onions">
+                            <div class="menu-image">
+                                <img src="https://img.freepik.com/premium-photo/double-patty-burger-with-spicy-pepper_1179130-241647.jpg" alt="Double Patty Deluxe">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Double Patty Deluxe</h2>
+                                <p class="price">$9.99</p>
+                                <p class="desc">Two beef patties stacked with cheese, pickles, and secret sauce.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Burger 6-->
+                        <div class="item" data-category="burger" data-name="Mushroom Swiss Burger"
+                        data-price="7.99"
+                        data-image="https://theworldpursuit.com/wp-content/uploads/2022/06/Bulldog-Saloon-2048x1365.jpeg"
+                        data-extra="Extra Swiss Cheese, Caramelized Onions, Crispy Bacon">
+                            <div class="menu-image">
+                                <img src="https://theworldpursuit.com/wp-content/uploads/2022/06/Bulldog-Saloon-2048x1365.jpeg" alt="Mushroom Swiss Burger">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Mushroom Swiss Burger</h2>
+                                <p class="price">$7.99</p>
+                                <p class="desc">Savory mushrooms and Swiss cheese on a soft toasted bun.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+
+                        <!--Pizza Menu-->
+                        <!--Pizza 1-->
+                        <div class="item" data-category="pizza" data-name="Pepperoni Pizza"
+                        data-price="9.99"
+                        data-image="https://static.vecteezy.com/system/resources/thumbnails/033/258/924/small_2x/pepperoni-pizza-on-a-dark-background-top-view-with-copy-space-ai-generated-photo.jpg"
+                        data-extra="Extra Cheese, Jalapeños, Fresh Basil">
+                            <div class="menu-image">
+                                <img src="https://static.vecteezy.com/system/resources/thumbnails/033/258/924/small_2x/pepperoni-pizza-on-a-dark-background-top-view-with-copy-space-ai-generated-photo.jpg" alt="Pepperoni Pizza">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Pepperoni Pizza</h2>
+                                <p class="price">$9.99</p>
+                                <p class="desc">Crispy crust topped with rich tomato sauce, melted cheese, and spicy pepperoni slices.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Pizza 2-->
+                        <div class="item" data-category="pizza" data-name="Four Cheese Pizza"
+                        data-price="9.99"
+                        data-image="https://tse1.mm.bing.net/th/id/OIP.DpZB1FOefkeYDEj-KCvBSAHaE8?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        data-extra="Extra Mozzarella, Fresh Basil, Garlic Butter Drizzle">
+                            <div class="menu-image">
+                                <img src="https://tse1.mm.bing.net/th/id/OIP.DpZB1FOefkeYDEj-KCvBSAHaE8?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Four Cheese Pizza">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Four Cheese Pizza</h2>
+                                <p class="price">$10.49</p>
+                                <p class="desc">A mix of mozzarella, cheddar, parmesan, and gorgonzola — pure cheesy bliss!</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Pizza 3-->
+                        <div class="item" data-category="pizza" data-name="Hawaiian Pizza"
+                        data-price="10.99"
+                        data-image="https://static01.nyt.com/images/2023/03/29/multimedia/23HAMREX2-pineapple-ham-pizza-qwct/HAMREX2-pineapple-ham-pizza-qwct-threeByTwoMediumAt2X.jpg"
+                        data-extra="Extra Cheese, Bacon, Jalapeños">
+                            <div class="menu-image">
+                                <img src="https://static01.nyt.com/images/2023/03/29/multimedia/23HAMREX2-pineapple-ham-pizza-qwct/HAMREX2-pineapple-ham-pizza-qwct-threeByTwoMediumAt2X.jpg" alt="Hawaiian Pizza">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Hawaiian Pizza</h2>
+                                <p class="price">$10.99</p>
+                                <p class="desc">Pineapple chunks and smoky ham on a golden crust — tropical and tasty.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Pizza 4-->
+                        <div class="item" data-category="pizza" data-name="Veggie Supreme Pizza"
+                        data-price="9.79"
+                        data-image="https://i0.wp.com/www.thursdaynightpizza.com/wp-content/uploads/2022/06/veggie-pizza-side-view-out-of-oven.png?resize=720%2C480&is-pending-load=1#038;ssl=1"
+                        data-extra="Extra Cheese, Spinach, Cherry Tomatoes">
+                            <div class="menu-image">
+                                <img src="https://i0.wp.com/www.thursdaynightpizza.com/wp-content/uploads/2022/06/veggie-pizza-side-view-out-of-oven.png?resize=720%2C480&is-pending-load=1#038;ssl=1" alt="Veggie Supreme Pizza">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Veggie Supreme Pizza</h2>
+                                <p class="price">$9.79</p>
+                                <p class="desc">Fresh mushrooms, bell peppers, onions, and olives — light, colorful, and full of flavor.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Pizza 5-->
+                        <div class="item" data-category="pizza" data-name="BBQ Chicken Pizza"
+                        data-price="11.29"
+                        data-image="https://www.creativefabrica.com/wp-content/uploads/2024/02/15/BBQ-Chicken-Pizza-Graphics-91077554-1.jpg"
+                        data-extra="Extra Cheese, Bacon, Jalapeños">
+                            <div class="menu-image">
+                                <img src="https://www.creativefabrica.com/wp-content/uploads/2024/02/15/BBQ-Chicken-Pizza-Graphics-91077554-1.jpg">
+                            </div>
+                            <div class="menu-details">
+                                <h2>BBQ Chicken Pizza</h2>
+                                <p class="price">$11.29</p>
+                                <p class="desc">Tender chicken, tangy BBQ sauce, and melted cheese — smoky and satisfying in every bite.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Pizza 6-->
+                        <div class="item" data-category="pizza" data-name="Truffle Mushroom Pizza"
+                        data-price="11.49"
+                        data-image="https://img.freepik.com/premium-photo/portobello-pesto-thin-crust-pizza_1170794-119155.jpg"
+                        data-extra="Extra Truffle Oil, Parmesan, Arugula">
+                            <div class="menu-image">
+                                <img src="https://img.freepik.com/premium-photo/portobello-pesto-thin-crust-pizza_1170794-119155.jpg" alt="Truffle Mushroom Pizza">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Truffle Mushroom Pizza</h2>
+                                <p class="price">$11.49</p>
+                                <p class="desc">Rich truffle cream, mozzarella, and sautéed mushrooms — elegant and earthy.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Wine Menu-->
+                        <!--Wine 1-->
+                        <div class="item" data-category="wine" data-name="Merlot"
+                        data-price="11.49"
+                        data-image="https://facts.net/wp-content/uploads/2023/11/10-merlot-wine-nutrition-facts-1700215098.jpg"
+                        data-extra="Extra Aged Cheese, Dark Chocolate, Roasted Nuts">
+                            <div class="menu-image">
+                                <img src="https://facts.net/wp-content/uploads/2023/11/10-merlot-wine-nutrition-facts-1700215098.jpg" alt="Truffle Mushroom Pizza">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Merlot</h2>
+                                <p class="price">$11.49</p>
+                                <p class="desc">Soft and velvety with hints of plum and chocolate — perfect for any meal.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Wine 2-->
+                        <div class="item" data-category="wine" data-name="Cabernet Sauvignon"
+                        data-price="12.99"
+                        data-image="https://www.wineaffection.com/wp-content/uploads/2023/07/cabernet_Sauvignon.jpg"
+                        data-extra="Extra Aged Cheese, Dark Chocolate, Grilled Steak">
+                            <div class="menu-image">
+                                <img src="https://www.wineaffection.com/wp-content/uploads/2023/07/cabernet_Sauvignon.jpg" alt="Cabernet Sauvignon">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Cabernet Sauvignon</h2>
+                                <p class="price">$12.99</p>
+                                <p class="desc">Full-bodied red wine with bold flavors of blackberry and oak — smooth and rich.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Wine 3-->
+                        <div class="item" data-category="wine" data-name="Chardonnay"
+                        data-price="12.99"
+                        data-image="https://lapatiala.com/wp-content/uploads/2024/07/Lewis-and-Sangiacomo-Chardonnay-768x512.jpg"
+                        data-extra="Extra Brie Cheese, Grilled Shrimp, Roasted Nuts">
+                            <div class="menu-image">
+                                <img src="https://lapatiala.com/wp-content/uploads/2024/07/Lewis-and-Sangiacomo-Chardonnay-768x512.jpg" alt="Chardonnay">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Chardonnay</h2>
+                                <p class="price">$10.99</p>
+                                <p class="desc">Crisp white wine with notes of apple and vanilla — refreshing and balanced.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Wine 4-->
+                        <div class="item" data-category="wine" data-name="Pinot Noir"
+                        data-price="12.49"
+                        data-image="https://www.longmeadowranch.com/wp-content/uploads/2022/07/LMR15PN750PL_S_v2.jpg"
+                        data-extra="Extra Aged Cheese, Roasted Duck, Dark Chocolate">
+                            <div class="menu-image">
+                                <img src="https://www.longmeadowranch.com/wp-content/uploads/2022/07/LMR15PN750PL_S_v2.jpg" alt="Pinot Noir">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Pinot Noir</h2>
+                                <p class="price">$12.49</p>
+                                <p class="desc">Light red with cherry and raspberry tones — elegant and easy to drink.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Wine 5-->
+                        <div class="item" data-category="wine" data-name="Rosé Wine"
+                        data-price="13.49"
+                        data-image="https://storage.googleapis.com/leye_bucket/wp-content/uploads/917ccf76-sh_rose-soiree_dscf6491.jpg"
+                        data-extra="Extra Aged Cheese, Roasted Duck, Dark Chocolate">
+                            <div class="menu-image">
+                                <img src="https://storage.googleapis.com/leye_bucket/wp-content/uploads/917ccf76-sh_rose-soiree_dscf6491.jpg" alt="Rosé Wine">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Rosé Wine</h2>
+                                <p class="price">$13.49</p>
+                                <p class="desc">Delicate pink wine with floral aromas and a fruity finish — bright and lively.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Wine 6-->
+                        <div class="item" data-category="wine" data-name="Moscato"
+                        data-price="8.99"
+                        data-image="https://wineflavorguru.com/wp-content/uploads/2023/12/The-Complete-Guide-to-Moscato-Wine.jpg"
+                        data-extra="Extra Fresh Berries, Soft Cheese, Vanilla Cake">
+                            <div class="menu-image">
+                                <img src="https://wineflavorguru.com/wp-content/uploads/2023/12/The-Complete-Guide-to-Moscato-Wine.jpg" alt="Moscato">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Moscato</h2>
+                                <p class="price">$8.99</p>
+                                <p class="desc">Sweet and sparkling with peach and citrus flavors — fun and refreshing.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Healthy Menu-->
+                        <!--Healthy 1-->
+                        <div class="item" data-category="healthy" data-name="Fresh Salad"
+                        data-price="5.99"
+                        data-image="https://www.cruisebooking.com/Content/site/images/LocationContentImage/vegan-veg-meal-of-seadream-yacht-club-content.webp"
+                        data-extra="Extra Feta Cheese, Grilled Chicken, Avocado Slices">
+                            <div class="menu-image">
+                                <img src="https://www.cruisebooking.com/Content/site/images/LocationContentImage/vegan-veg-meal-of-seadream-yacht-club-content.webp" alt="Fresh Salad">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Fresh Salad</h2>
+                                <p class="price">$5.99</p>
+                                <p class="desc">Crisp greens with garden veggies — light, healthy, and refreshing.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Healthy 2-->
+                        <div class="item" data-category="healthy" data-name="Grilled Chicken Salad"
+                        data-price="8.99"
+                        data-image="https://joyfullymad.com/wp-content/uploads/2023/08/grilled-chicken-salad-horizontal-2-600x400.jpg"
+                        data-extra="Extra Avocado, Feta Cheese, Cherry Tomatoes">
+                            <div class="menu-image">
+                                <img src="https://joyfullymad.com/wp-content/uploads/2023/08/grilled-chicken-salad-horizontal-2-600x400.jpg" alt="Grilled Chicken Salad">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Grilled Chicken Salad</h2>
+                                <p class="price">$8.99</p>
+                                <p class="desc">Tender grilled chicken over crisp greens with light vinaigrette — fresh and filling.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Healthy 3-->
+                        <div class="item" data-category="healthy" data-name="Avocado Toast"
+                        data-price="6.49"
+                        data-image="https://www.thespruceeats.com/thmb/J6UgyxYr0uZcgPIYmq329LJ8hg8=/3233x2155/filters:fill(auto,1)/avocado-toast-4174244-hero-03-d9d005dc633f44889ba5385fe4ebe633.jpg"
+                        data-extra="Extra Poached Egg, Cherry Tomatoes, Red Chili Flakes">
+                            <div class="menu-image">
+                                <img src="https://www.thespruceeats.com/thmb/J6UgyxYr0uZcgPIYmq329LJ8hg8=/3233x2155/filters:fill(auto,1)/avocado-toast-4174244-hero-03-d9d005dc633f44889ba5385fe4ebe633.jpg" alt="Avocado Toast">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Avocado Toast</h2>
+                                <p class="price">$6.49</p>
+                                <p class="desc">Whole-grain bread topped with avocado, olive oil, and sesame seeds.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Healthy 4-->
+                        <div class="item" data-category="healthy" data-name="Quinoa Veggie Bowl"
+                        data-price="9.79"
+                        data-image="https://blendofbites.com/wp-content/uploads/2021/12/quinoa-salad-with-fresh-vegetables.jpg"
+                        data-extra="Extra Avocado, Roasted Chickpeas, Feta Cheese">
+                            <div class="menu-image">
+                                <img src="https://blendofbites.com/wp-content/uploads/2021/12/quinoa-salad-with-fresh-vegetables.jpg" alt="Quinoa Veggie Bowl">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Quinoa Veggie Bowl</h2>
+                                <p class="price">$9.79</p>
+                                <p class="desc">Mix of quinoa, veggies, and chickpeas — protein-packed and wholesome.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Healthy 5-->
+                        <div class="item" data-category="healthy" data-name="Salmon with Brown Rice"
+                        data-price="11.99"
+                        data-image="https://iheartumami.com/wp-content/uploads/2025/02/Salmon-with-fried-rice.jpg"
+                        data-extra="Extra Lemon Wedges, Steamed Asparagus, Garlic Butter Drizzle">
+                            <div class="menu-image">
+                                <img src="https://iheartumami.com/wp-content/uploads/2025/02/Salmon-with-fried-rice.jpg" alt="Salmon with Brown Rice">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Salmon with Brown Rice</h2>
+                                <p class="price">$11.99</p>
+                                <p class="desc">Seared salmon with brown rice and broccoli — clean and nourishing.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Healthy 6-->
+                        <div class="item" data-category="healthy" data-name="Buddha Bowl"
+                        data-price="11.99"
+                        data-image="https://tse4.mm.bing.net/th/id/OIP.LvxJDUI_R18Gtkp2lUfSQAHaE7?cb=12&w=626&h=417&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        data-extra="Extra Avocado, Roasted Sweet Potatoes, Chickpeas">
+                            <div class="menu-image">
+                                <img src="https://tse4.mm.bing.net/th/id/OIP.LvxJDUI_R18Gtkp2lUfSQAHaE7?cb=12&w=626&h=417&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Buddha Bowl">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Buddha Bowl</h2>
+                                <p class="price">$11.99</p>
+                                <p class="desc">Bowl of greens, grains, and tofu with tahini dressing.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Coffee Menu-->
+                        <!--Coffee 1-->
+                        <div class="item" data-category="coffee" data-name="Hot Cafe Latte"
+                        data-price="4.99"
+                        data-image="https://static.vecteezy.com/system/resources/previews/003/163/053/large_2x/morning-coffee-latte-on-wood-desk-work-from-home-office-free-photo.jpg"
+                        data-extra="Extra Espresso Shot, Vanilla Syrup, Whipped Cream">
+                            <div class="menu-image">
+                                <img src="https://static.vecteezy.com/system/resources/previews/003/163/053/large_2x/morning-coffee-latte-on-wood-desk-work-from-home-office-free-photo.jpg" alt="Hot Cafe Latte">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Hot Cafe Latte</h2>
+                                <p class="price">4.99</p>
+                                <p class="desc">Smooth espresso with steamed milk — warm, creamy, and comforting.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Coffee 2-->
+                        <div class="item" data-category="coffee" data-name="Espresso"
+                        data-price="3.49"
+                        data-image="https://coffeemakered.com/wp-content/uploads/2018/08/what-is-an-espresso.jpg"
+                        data-extra="Extra Shot, Cinnamon Powder, Vanilla Syrup">
+                            <div class="menu-image">
+                                <img src="https://coffeemakered.com/wp-content/uploads/2018/08/what-is-an-espresso.jpg" alt="Espresso">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Espresso</h2>
+                                <p class="price">3.49</p>
+                                <p class="desc">Rich, bold coffee shot — pure caffeine kick!</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Coffee 3-->
+                        <div class="item" data-category="coffee" data-name="Cappuccino"
+                        data-price="4.29"
+                        data-image="https://cafenargun.com/wp-content/uploads/2021/10/cappuccino.jpg"
+                        data-extra="Extra Espresso Shot, Cocoa Powder, Caramel Drizzle">
+                            <div class="menu-image">
+                                <img src="https://cafenargun.com/wp-content/uploads/2021/10/cappuccino.jpg" alt="Cappuccino">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Cappuccino</h2>
+                                <p class="price">4.29</p>
+                                <p class="desc">Espresso with steamed milk and foam — perfectly balanced.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Coffee 4-->
+                        <div class="item" data-category="coffee" data-name="Iced Americano"
+                        data-price="3.99"
+                        data-image="https://javofoodservice.com/wp-content/uploads/2023/08/Iced-Americano.jpg"
+                        data-extra="Extra Espresso Shot, Lemon Zest, Vanilla Syrup">
+                            <div class="menu-image">
+                                <img src="https://javofoodservice.com/wp-content/uploads/2023/08/Iced-Americano.jpg" alt="Iced Americano">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Iced Americano</h2>
+                                <p class="price">3.99</p>
+                                <p class="desc">Chilled espresso over ice — strong and refreshing.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Coffee 5-->
+                        <div class="item" data-category="coffee" data-name="Caramel Macchiato"
+                        data-price="4.79"
+                        data-image="https://img.freepik.com/premium-photo/milkshake-with-whipped-cream-top_974629-141469.jpg"
+                        data-extra="Extra Caramel, Whipped Cream, Vanilla Syrup">
+                            <div class="menu-image">
+                                <img src="https://img.freepik.com/premium-photo/milkshake-with-whipped-cream-top_974629-141469.jpg" alt="Caramel Macchiato">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Caramel Macchiato</h2>
+                                <p class="price">4.79</p>
+                                <p class="desc">Espresso with milk and caramel drizzle — sweet indulgence.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Coffee 6-->
+                        <div class="item" data-category="coffee" data-name="Mocha Latte"
+                        data-price="4.59"
+                        data-image="https://th.bing.com/th/id/R.2d536913f0fd4a6a45e8fb9be35110d2?rik=a3Hgr72mjidpVw&riu=http%3a%2f%2fcdn.shopify.com%2fs%2ffiles%2f1%2f1221%2f3516%2farticles%2flatte-art-on-mocha_1200x1200.jpg%3fv%3d1660069726&ehk=24Gbd1mGgDRHfD6C%2bq2WmccZWLx7qNAj%2brrH9EenqnM%3d&risl=&pid=ImgRaw&r=0"
+                        data-extra="Extra Chocolate, Whipped Cream, Cocoa Powder">
+                            <div class="menu-image">
+                                <img src="https://th.bing.com/th/id/R.2d536913f0fd4a6a45e8fb9be35110d2?rik=a3Hgr72mjidpVw&riu=http%3a%2f%2fcdn.shopify.com%2fs%2ffiles%2f1%2f1221%2f3516%2farticles%2flatte-art-on-mocha_1200x1200.jpg%3fv%3d1660069726&ehk=24Gbd1mGgDRHfD6C%2bq2WmccZWLx7qNAj%2brrH9EenqnM%3d&risl=&pid=ImgRaw&r=0" alt="Mocha Latte">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Mocha Latte</h2>
+                                <p class="price">4.59</p>
+                                <p class="desc">Espresso, chocolate, and milk — rich and comforting.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Dish Menu-->
+                        <!--Dish 1-->
+                        <div class="item" data-category="dish" data-name="Shrimp Soup"
+                        data-price="6.99"
+                        data-image="https://dishesrecipe.com/wp-content/uploads/2025/01/401891ed-649a-4b77-a7d8-96f5dc903526.png"
+                        data-extra="Extra Shrimp, Mushrooms, Chill Flakes">
+                            <div class="menu-image">
+                                <img src="https://dishesrecipe.com/wp-content/uploads/2025/01/401891ed-649a-4b77-a7d8-96f5dc903526.png" alt="Shrimp Soup">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Shrimp Soup</h2>
+                                <p class="price">6.99</p>
+                                <p class="desc">Savory broth with juicy shrimp and fresh veggies — comforting and delicious.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Dish 2-->
+                        <div class="item" data-category="dish" data-name="Premium Steak"
+                        data-price="14.99"
+                        data-image="https://tse2.mm.bing.net/th/id/OIP.bCOvIMhPiLe-8H8YXkbG2gHaE8?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        data-extra="Extra Garlic Butter, Grilled Vegetables, Truffle Oil">
+                            <div class="menu-image">
+                                <img src="https://tse2.mm.bing.net/th/id/OIP.bCOvIMhPiLe-8H8YXkbG2gHaE8?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Premium Steak">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Premium Steak</h2>
+                                <p class="price">14.99</p>
+                                <p class="desc">Grilled to perfection with herbs and butter — juicy and rich.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Dish 3-->
+                        <div class="item" data-category="dish" data-name="Chicken Teriyaki"
+                        data-price="10.49"
+                        data-image="https://saka-asiankitchen.com/wp-content/uploads/2024/01/chicken-teriyaki.jpg"
+                        data-extra="Extra Teriyaki Sauce, Sesame Seeds, Scallions">
+                            <div class="menu-image">
+                                <img src="https://saka-asiankitchen.com/wp-content/uploads/2024/01/chicken-teriyaki.jpg" alt="Chicken Teriyaki">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Chicken Teriyaki</h2>
+                                <p class="price">10.49</p>
+                                <p class="desc">Juicy chicken glazed in sweet teriyaki sauce — classic favorite.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Dish 4-->
+                        <div class="item" data-category="dish" data-name="Beef Stroganoff"
+                        data-price="11.79"
+                        data-image="https://th.bing.com/th/id/R.748bb82f03ccc97e34a736f10b5fbb33?rik=ltjFG4setLl3SQ&riu=http%3a%2f%2fwww.kristenashley.net%2fwp-content%2fuploads%2f2024%2f08%2fBeef-Stroganoff.jpg&ehk=fzG%2f9s16Mi6P8VTC7E23PfMgXxMQPsXsgcokDRn6pCo%3d&risl=&pid=ImgRaw&r=0"
+                        data-extra="Extra Mushrooms, Sour Cream, Fresh Parsley">
+                            <div class="menu-image">
+                                <img src="https://th.bing.com/th/id/R.748bb82f03ccc97e34a736f10b5fbb33?rik=ltjFG4setLl3SQ&riu=http%3a%2f%2fwww.kristenashley.net%2fwp-content%2fuploads%2f2024%2f08%2fBeef-Stroganoff.jpg&ehk=fzG%2f9s16Mi6P8VTC7E23PfMgXxMQPsXsgcokDRn6pCo%3d&risl=&pid=ImgRaw&r=0" alt="Beef Stroganoff">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Beef Stroganoff</h2>
+                                <p class="price">11.79</p>
+                                <p class="desc">Tender beef with creamy mushroom sauce — rich comfort meal.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Dish 5-->
+                        <div class="item" data-category="dish" data-name="Vegetable Stir-Fry"
+                        data-price="8.49"
+                        data-image="https://www.recipedose.com/wp-content/uploads/2010/03/stir_fry_vegetables.jpg"
+                        data-extra="Extra Broccoli, Cashews, Sesame Seeds">
+                            <div class="menu-image">
+                                <img src="https://www.recipedose.com/wp-content/uploads/2010/03/stir_fry_vegetables.jpg" alt="Vegetable Stir-Fry">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Vegetable Stir-Fry</h2>
+                                <p class="price">8.49</p>
+                                <p class="desc">Crispy veggies in light soy sauce — simple and healthy.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                        <!--Dish 6-->
+                        <div class="item" data-category="dish" data-name="Lemon Butter Fish"
+                        data-price="10.29"
+                        data-image="https://theblondcook.com/wp-content/uploads/2016/10/baked-lemon-butter-flounder-3.jpg"
+                        data-extra="Extra Lemon Wedges, Garlic Butter, Fresh Herbs">
+                            <div class="menu-image">
+                                <img src="https://theblondcook.com/wp-content/uploads/2016/10/baked-lemon-butter-flounder-3.jpg" alt="Lemon Butter Fish">
+                            </div>
+                            <div class="menu-details">
+                                <h2>Lemon Butter Fish</h2>
+                                <p class="price">10.29</p>
+                                <p class="desc">Pan-seared fish with lemon butter sauce — fresh and zesty.</p>
+                                <button class="addto-cart-btn"><i class="fa-solid fa-cart-shopping"></i>Add to Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <!--Order Details Modal when the user add an order or click the add to cart button-->
+            <div id="orderModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+
+                    <div class="modal-left">
+                        <img id="orderImage" src="" alt="">
+                        <div class="quantity">
+                            <button id="minusBtn">-</button>
+                            <span id="quantityValue">1</span>
+                           <button id="plusBtn">+</button>
+                        </div>
+                    </div>
+                    <div class="modal-right">
+                        <div class="menu-title-price">
+                            <h2 id="menuItem"></h2>
+                            <span id="menuPrice">$</span>
+                        </div>
+                        <hr>
+                        <div class="extras">
+                           <p>Extra Items:</p>
+                           <p class="optional">Optional</p>
+                        </div>
+                        <div id="extraOptions"></div>
+                        <hr>
+                        <div class="note">
+                            <h4>Note to restaurant</h4>
+                            <p class="optional">Optional</p>
+                        </div>
+                        <textarea id="instructions" placeholder="Add your request"></textarea>
+                        <hr>
+                        <div class="total">
+                            <span>Total:</span>
+                            <span id="totalPrice">$</span>
+                        </div>
+                        
+                        <button id="addToCartBtn">Add to Basket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="menu.js"></script>
+    </body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sales&Refund.css" />
+    <title>Sales and Refund</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html">Contact us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn"
+            ><i class="fa-solid fa-cart-shopping"></i
+            ><span id="count" class="cart-count"></span
+          ></a>
+
+          <!--Profile Icon-->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+
+          <!-- Dropdown menu -->
+          <div id="profile-dropdown" class="profile-wrapper">
+            <!-- Content will be filled dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results in search bar-->
+    <p id="noResultMsg" style="text-align: center; display: none"></p>
+
+    <main>
+        <div class="container">
+            <div class="headline">
+                <h1>Sales and Refund Policy</h1>
+                <p class="date"><strong>Last updated</strong> November, 2025</p>
+                <p>This Sales and Refund Policy explains how purchases, payments, cancellations, and refunds are handled on <span class="logoname">FoodEase</span>. By placing an order on our website, you agree to this policy.</p>
+            </div>
+
+            <div class="content">
+                <ol type="1">
+                    <!--First Number-->
+                    <li>
+                        Orders and Payments
+                        <ul>
+                            <li>All orders placed through FoodEase must be paid in full at the time of purchase.</li>
+                            <li>We accept payments through the available payment methods listed on our website (e.g., GCash, card payments, cash on delivery, etc., depending on your setup).</li>
+                            <li>You are responsible for providing accurate information, including delivery address, contact details, and order items.</li>
+                        </ul>
+                    </li>
+                    <!--Second Number-->
+                    <li>
+                        Order Confirmation
+                        <p>After placing an order, you will receive an order confirmation via email or through your FoodEase account.
+                            <span class="logoname">FoodEase</span> reserves the right to cancel orders due to:
+                        </p>
+                        <ul>
+                            <li>Invalid or incomplete information</li>
+                            <li>Suspected fraudulent activity</li>
+                            <li>Unavailability of items</li>
+                            <li>System errors or pricing mistakes</li>
+                        </ul>
+                        <p>If an order is canceled, you will be notified and refunded (if payment was already completed).</p>
+                    </li>
+                    <!--Third Number-->
+                    <li>
+                        Changes or Cancellation of Orders
+                        <p>To request order changes or cancellations, you must contact us immediately after placing the order. Once your order
+                            has been prepared or shipped, it can no longer be changed or canceled.
+                        </p>
+                        <p>
+                            <span class="logoname">FoodEase</span> reserves the right to approve or deny order change requests depending on order status.
+                        </p>
+                    </li>
+                    <!--Fourth Number-->
+                    <li>
+                        Delivery and Shipping
+                        <ul>
+                            <li>Delivery times may vary depending on your location, order volume, and courier availability.</li>
+                            <li>Delays caused by traffic, weather conditions, or third-party delivery services are outside FoodEase's control.</li>
+                            <li>Ensure that someone is available to receive the order at the provided address. Delivery fees are non-refundable.</li>
+                        </ul>
+                    </li>
+                    <!--Fifth Number-->
+                    <li>
+                        Refund Eligibility
+                        <p>Refunds may be issued under the following conditions:</p>
+                        <ol type="a">
+                            <li>
+                                Wrong Item Received
+                                <ul>
+                                    <li>If you receive an incorrect item, you must report it within 24 hours with proof (photo/video).</li>
+                                </ul>
+                            </li>
+                            <li>
+                                Damaged or Defective Item
+                                <ul>
+                                    <li>Report the issue within <strong>24 hours</strong> with proof. Items damaged due to customer mishandling are not eligible.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                Order Not Delivered
+                                <ul>
+                                    <li>If your order never arrives due to a verified delivery error, you may be eligible for a refund.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                Canceled Orders
+                                <ul>
+                                    <li>If FoodEase cancels your order before preparation or shipping, you will receive a full refund.</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </li>
+                    <!--Six Number-->
+                    <li>
+                        Non-Refundable Situations
+                        <p>Refunds will not be issued for the following:</p>
+                        <ul>
+                            <li>Change of mind after the order has been prepared or shipped</li>
+                            <li>Incorrect address or unavailability of the customer during delivery</li>
+                            <li>Any item consumed, partly used, or tampered with</li>
+                            <li>Delays caused by delivery couriers</li>
+                            <li>Dissatisfaction based on personal preference (e.g., taste, size) unless defective</li>
+                        </ul>
+                    </li>
+                    <!--Seven Number-->
+                    <li>
+                        Refund Method
+                        <p>Approved refunds will be issued through the original payment method or another agreed-upon method (e.g., wallet/credits).</p>
+                        <p>Processing time may vary depending on the payment provider.</p>
+                    </li>
+                    <!--Eight Number-->
+                    <li>
+                        Contact Information
+                        <p>For refund requests or issues with your order, contact us at:</p>
+                        <div class="icons-info">
+                            <p><i class="fa-solid fa-envelope"></i> <a href="#">support@foodease.com</a></p>
+                            <p><i class="fa-solid fa-phone"></i> +1 555-010-1234</p>
+                        </div>
+                        <p>Provide your order number, name, and a clear description of the issue.</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <!--Footer Section-->
+      <section>
+        <footer class="footer-section">
+          <div class="footer-container">
+            <div class="foodeast-infos">
+              <img src="footerlogo.png" alt="FoodEase Logo" />
+              <div class="subtext-footer">
+                <p>
+                  Delicious meals made easy — order your favorites in just a few
+                  clicks.
+                </p>
+              </div>
+            </div>
+            <div class="links">
+              <h3>Quick Links:</h3>
+              <div class="q-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="contactUs.html">Contact</a>
+              </div>
+            </div>
+            <div class="socmed">
+              <h3>Follow Us:</h3>
+              <div class="socm-links">
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank">Twitter</a>
+                <a href="https://www.instagram.com" target="_blank"
+                  >Instagram</a
+                >
+              </div>
+            </div>
+            <div class="subscription">
+              <h3>Get Juicy Offers Straight To Your Inbox</h3>
+              <p>Subscribe to receive our weekly menu every Monday</p>
+              <form>
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="Type your Email address here"
+                />
+                <button><i class="fa-solid fa-arrow-right"></i></button>
+              </form>
+            </div>
+          </div>
+          <div class="legal-support">
+            <div class="copyright">
+              <p>
+                © 2025
+                <span style="color: #b12c00; font-weight: bold">FoodEase</span>.
+                All rights reserved.
+              </p>
+            </div>
+            <div class="legal-links">
+              <a href="privacyPolicy.html">Privacy Policy</a>
+              <a href="TermsofUse.html">Terms of Use</a>
+              <a href="sales&Refund.html">Sales and Refunds</a>
+              <a href="legal.html">Legal</a>
+              <a href="userGuides.html">User Guides</a>
+            </div>
+          </div>
+        </footer>
+    </main>
+
+    <script>
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* Search Bar Functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+
+      /*For cart Icon */
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("count");
+        const count = parseInt(localStorage.getItem("cartCount")) || 0;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+          cartCount.style.display = count > 0 ? "inline-block" : "none";
+        }
+      });
+    </script>
+  </body>
+</html>

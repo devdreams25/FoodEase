@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <title>Privacy Policy</title>
+    <link rel="stylesheet" href="privacyPolicy.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html">Contact us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn"
+            ><i class="fa-solid fa-cart-shopping"></i
+            ><span id="count" class="cart-count"></span
+          ></a>
+
+          <!--Profile Icon-->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+
+          <!-- Dropdown menu -->
+          <div id="profile-dropdown" class="profile-wrapper">
+            <!-- Content will be filled dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results in search bar-->
+    <p id="noResultMsg" style="text-align: center; display: none"></p>
+
+    <main>
+      <div class="container-policy">
+        <div class="headline">
+          <h1>Privacy Policy for <span class="logoname">FoodEase</span></h1>
+          <p>
+            <strong>Effective Date: </strong
+            ><span class="date">November 13, 2025</span>
+          </p>
+        </div>
+
+        <div class="content">
+          <ol type="1">
+            <!--First Number-->
+            <li>
+              Introduction
+              <p>
+                At <span class="logoname">FoodEase</span>, your privacy is
+                important to us. This Privacy Policy explains how we collect,
+                use, share, and protect your personal information when you use
+                our website, mobile apps, and services. By using FoodEase, you
+                agree to the terms outlined in this policy.
+              </p>
+            </li>
+            <!--Second Number-->
+            <li>
+              Information We Collect
+              <p>We may collect the following types of information:</p>
+
+              <ol type="a">
+                <li>
+                  Personal Information:
+                  <ul>
+                    <li>
+                      Name, email address, phone number, delivery address.
+                    </li>
+                    <li>
+                      Payment information (processed securely via third-party
+                      providers).
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  Non-Personal Information:
+                  <ul>
+                    <li>Device type, browser type, IP address.</li>
+                    <li>
+                      Website usage data, pages visited, clicks, and browsing
+                      behavior.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </li>
+            <!--Third Number-->
+            <li>
+              How We Use Your Information
+              <p>
+                Your information helps us provide a better experience and
+                improve our services:
+              </p>
+              <ul>
+                <li>Process and fulfill your orders</li>
+                <li>Communicate updates, promotions, and support</li>
+                <li>Improve our website and user experience</li>
+                <li>Prevent fraud and protect our website and users</li>
+              </ul>
+            </li>
+            <!--Four Number-->
+            <li>
+              Sharing Your Information
+              <p>
+                We do not sell your personal information. We may share data in
+                the following cases:
+              </p>
+              <ul>
+                <li>
+                  With trusted third-party service providers (e.g., payment
+                  processors, delivery partners)
+                </li>
+                <li>
+                  To comply with legal obligations or respond to lawful requests
+                </li>
+                <li>
+                  In case of a business transfer (e.g., merger or acquisition)
+                </li>
+              </ul>
+            </li>
+            <!--Fifth Number-->
+            <li>
+              Your Data Rights
+              <p>Depending on your location, you may have rights to:</p>
+              <ul>
+                <li>Access the personal data we hold about you</li>
+                <li>Request correction or deletion of your data</li>
+                <li>Opt-out of marketing communications</li>
+                <li>Restrict or object to certain types of data processing</li>
+                <li>
+                  Submit a complaint to your local data protection authority
+                </li>
+              </ul>
+            </li>
+            <!--Six Number-->
+            <li>
+              Cookies and Tracking Technologies
+              <p>
+                We use cookies and similar technologies to enhance your
+                experience:
+              </p>
+              <ul>
+                <li>Remember preferences and shopping cart contents</li>
+                <li>Track website performance and usage</li>
+                <li>Deliver relevant promotions and advertisements</li>
+              </ul>
+              <p>
+                You can manage or disable cookies in your browser settings,
+                though this may affect certain website functions.
+              </p>
+            </li>
+            <!--Seven Number-->
+            <li>
+              Data Retention and Security
+              <p>
+                We retain your information only as long as necessary to provide
+                services or meet legal requirements. We implement appropriate
+                technical and organizational measures to protect your data from
+                unauthorized access, disclosure, or alteration.
+              </p>
+            </li>
+            <!--Eight Number-->
+            <li>
+              Third-Party Links
+              <p>
+                Our website may include links to third-party websites. We are
+                not responsible for their privacy practices. Please review their
+                policies before providing any personal information.
+              </p>
+            </li>
+            <!--Nine Number-->
+            <li>
+              Children’s Privacy
+              <p>
+                <span class="logoname">FoodEase</span> is not intended for
+                individuals under 13 years old. We do not knowingly collect
+                personal information from children. Parents or guardians should
+                supervise use and contact us if they believe we have
+                inadvertently collected data from a child.
+              </p>
+            </li>
+            <!--Ten Number-->
+            <li>
+              Changes to This Privacy Policy
+              <p>
+                We may update this policy periodically. The effective date at
+                the top reflects the most recent revision. We encourage you to
+                review this policy regularly.
+              </p>
+            </li>
+            <!--Eleven Number-->
+            <li>
+              Contact Us
+              <p>
+                If you have questions about this Privacy Policy or how we handle
+                your data:
+              </p>
+              <div class="icons-info">
+                <p>
+                  <i class="fa-solid fa-envelope"></i>
+                  <a href="#">support@foodease.com</a>
+                </p>
+                <p><i class="fa-solid fa-phone"></i> +1 555-010-1234</p>
+                <p><i class="fa-solid fa-location-dot"></i> 12 Borough Lane, SE1 9GF, London,
+                  United Kingdom</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!--Footer Section-->
+      <section>
+        <footer class="footer-section">
+          <div class="footer-container">
+            <div class="foodeast-infos">
+              <img src="footerlogo.png" alt="FoodEase Logo" />
+              <div class="subtext-footer">
+                <p>
+                  Delicious meals made easy — order your favorites in just a few
+                  clicks.
+                </p>
+              </div>
+            </div>
+            <div class="links">
+              <h3>Quick Links:</h3>
+              <div class="q-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="contactUs.html">Contact</a>
+              </div>
+            </div>
+            <div class="socmed">
+              <h3>Follow Us:</h3>
+              <div class="socm-links">
+                <a href="https://www.facebook.com" target="_blank">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank">Twitter</a>
+                <a href="https://www.instagram.com" target="_blank"
+                  >Instagram</a
+                >
+              </div>
+            </div>
+            <div class="subscription">
+              <h3>Get Juicy Offers Straight To Your Inbox</h3>
+              <p>Subscribe to receive our weekly menu every Monday</p>
+              <form>
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="Type your Email address here"
+                />
+                <button><i class="fa-solid fa-arrow-right"></i></button>
+              </form>
+            </div>
+          </div>
+          <div class="legal-support">
+            <div class="copyright">
+              <p>
+                © 2025
+                <span style="color: #b12c00; font-weight: bold">FoodEase</span>.
+                All rights reserved.
+              </p>
+            </div>
+            <div class="legal-links">
+              <a href="privacyPolicy.html">Privacy Policy</a>
+              <a href="TermsofUse.html">Terms of Use</a>
+              <a href="sales&Refund.html">Sales and Refunds</a>
+              <a href="legal.html">Legal</a>
+              <a href="userGuides.html">User Guides</a>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* Search Bar Functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+
+      /*For cart Icon */
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("count");
+        const count = parseInt(localStorage.getItem("cartCount")) || 0;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+          cartCount.style.display = count > 0 ? "inline-block" : "none";
+        }
+      });
+    </script>
+  </body>
+</html>

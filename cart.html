@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="cart.css" />
+    <title>Cart</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="contactUs.html">Contact Us</a>
+      </nav>
+      <div class="icons-container">
+        <div class="icons-btn">
+          <!-- Search bar -->
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." />
+            <button type="button" class="icon-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Cart Icon -->
+          <a href="cart.html" class="icon-btn"
+            ><i class="fa-solid fa-cart-shopping"></i
+            ><span id="count" class="cart-count"></span
+          ></a>
+
+          <!-- Profile Icon -->
+          <a href="#" class="icon-btn" id="profile-icon"
+            ><i class="fa-solid fa-user"></i
+          ></a>
+        </div>
+
+        <!-- Dropdown menu -->
+        <div id="profile-dropdown" class="profile-wrapper">
+          <!-- Content will be filled dynamically by JS -->
+        </div>
+      </div>
+    </header>
+
+    <!--Message for No results in search bar-->
+    <p id="noResultMsg" style="text-align: center; display: none"></p>
+
+    <main class="cart-page">
+      <h1>Shopping Cart</h1>
+      <div id="cartContainer"></div>
+
+      <div class="cart-summary">
+        <p id="totalCost">Total Selected: <span id="cartTotal">$0.00</span></p>
+        <div class="cart-buttons">
+          <button id="buyMore" onclick="window.location.href='menu.html'">
+            Buy More
+          </button>
+          <button
+            id="checkoutBtn"
+            onclick="window.location.href='checkout.html'"
+          >
+            Checkout
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartContainer = document.getElementById("cartContainer");
+        const cartCountBadge = document.getElementById("count");
+        const totalSpan = document.getElementById("cartTotal");
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        const buyMoreBtn = document.getElementById("buyMore");
+
+        // 🛒 Load saved cart safely
+        let cart = [];
+        try {
+          cart = JSON.parse(localStorage.getItem("cart")) || [];
+        } catch {
+          cart = [];
+        }
+
+        // 🧩 Escape HTML safely
+        function escapeHtml(str) {
+          if (typeof str !== "string") return str || "";
+          return str
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+        }
+
+        // 💰 Normalize and parse prices (handles "$", "₱", commas, etc.)
+        function parsePrice(value) {
+          if (typeof value === "number") return value;
+          if (typeof value === "string")
+            return parseFloat(value.replace(/[^0-9.]/g, "")) || 0;
+          return 0;
+        }
+
+        // 💰 Compute subtotal per item
+        function itemSubtotal(item) {
+          const price = parsePrice(item.price);
+          const qty = Number(item.quantity) || 1;
+          const extra = Number(item.extraTotal) || 0;
+          return (price + extra) * qty;
+        }
+
+        // 🔢 Update cart badge
+        function updateBadge() {
+          const count = cart.reduce(
+            (acc, it) => acc + (parseInt(it.quantity, 10) || 1),
+            0
+          );
+          if (cartCountBadge) {
+            cartCountBadge.textContent = count;
+            cartCountBadge.style.display = count > 0 ? "inline-block" : "none";
+          }
+          localStorage.setItem("cartCount", count);
+        }
+
+        // 💸 Update total of selected items
+        function updateSelectedTotal() {
+          let total = 0;
+          document.querySelectorAll(".select-item:checked").forEach((cb) => {
+            const i = Number(cb.dataset.index);
+            if (Number.isFinite(i) && cart[i])
+              total += itemSubtotal(cart[i]) || 0;
+          });
+          if (totalSpan) totalSpan.textContent = total.toFixed(2);
+        }
+
+        // 🧾 Render cart items
+        function renderCart() {
+          if (!cartContainer) return;
+          cartContainer.innerHTML = "";
+
+          if (!cart.length) {
+            cartContainer.innerHTML = `<p class="empty-cart">Your cart is empty.</p>`;
+            updateBadge();
+            if (totalSpan) totalSpan.textContent = "0.00";
+            return;
+          }
+
+          const isMobile = window.innerWidth <= 920;
+
+          // 🧱 Desktop header
+          const header = document.createElement("div");
+          header.className = "cart-header";
+          header.style.display = isMobile ? "none" : "grid";
+          header.innerHTML = `
+      <p></p>
+      <p>Image</p>
+      <p>Name</p>
+      <p>Qty</p>
+      <p>Extras</p>
+      <p>Note</p>
+      <p>Price</p>
+      <p>Subtotal</p>
+      <p>Remove</p>
+    `;
+          cartContainer.appendChild(header);
+
+          // 🧩 Render each item
+          cart.forEach((item, index) => {
+            const subtotal = itemSubtotal(item);
+            const price = parsePrice(item.price);
+            const qty = Number(item.quantity) || 1;
+
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.dataset.index = index;
+
+            if (isMobile) {
+              // 📱 Mobile Layout
+              div.innerHTML = `
+          <div class="cart-left">
+            <input type="checkbox" class="select-item" data-index="${index}" checked>
+            <img src="${escapeHtml(item.image || "")}" alt="${escapeHtml(
+                item.name || "Item"
+              )}">
+          </div>
+          <div class="cart-info">
+            <p><strong>${escapeHtml(item.name || "Unnamed")}</strong></p>
+            <p>Qty: ${qty}</p>
+            <p>Extras: ${escapeHtml(item.extras || "—")}</p>
+            <p>Note: ${escapeHtml(item.note || "—")}</p>
+            <p>Price: $${price.toFixed(2)}</p>
+            <p>Subtotal: $${subtotal.toFixed(2)}</p>
+          </div>
+          <div class="cart-right">
+            <button class="remove-item" data-index="${index}">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `;
+            } else {
+              // 💻 Desktop Layout
+              div.innerHTML = `
+          <input type="checkbox" class="select-item" data-index="${index}" checked>
+          <img src="${escapeHtml(item.image || "")}" alt="${escapeHtml(
+                item.name || "Item"
+              )}">
+          <p class="ci-name">${escapeHtml(item.name || "Unnamed")}</p>
+          <p class="ci-qty">${qty}</p>
+          <p class="ci-extras">${escapeHtml(item.extras || "—")}</p>
+          <p class="ci-note">${escapeHtml(item.note || "—")}</p>
+          <p class="ci-price">$${price.toFixed(2)}</p>
+          <p class="ci-subtotal">$${subtotal.toFixed(2)}</p>
+          <button class="remove-item" data-index="${index}">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        `;
+            }
+
+            cartContainer.appendChild(div);
+          });
+
+          updateBadge();
+          updateSelectedTotal();
+        }
+
+        // 🧮 Checkbox change event
+        cartContainer.addEventListener("change", (e) => {
+          if (e.target.classList.contains("select-item")) {
+            updateSelectedTotal();
+          }
+        });
+
+        // 🗑 Remove item
+        cartContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".remove-item");
+          if (!btn) return;
+          const index = Number(btn.dataset.index);
+          if (!Number.isFinite(index)) return;
+          cart.splice(index, 1);
+          localStorage.setItem("cart", JSON.stringify(cart));
+          renderCart();
+        });
+
+        // 💳 Checkout button
+        if (checkoutBtn) {
+          checkoutBtn.addEventListener("click", (e) => {
+            const selected = Array.from(
+              document.querySelectorAll(".select-item:checked")
+            ).map((cb) => cart[Number(cb.dataset.index)]);
+            if (!selected.length) {
+              e.preventDefault();
+              alert("Please select at least one item to checkout.");
+              return;
+            }
+            localStorage.setItem(
+              "selectedForCheckout",
+              JSON.stringify(selected)
+            );
+            window.location.href = "checkout.html";
+          });
+        }
+
+        // 🛍 Buy more
+        if (buyMoreBtn) {
+          buyMoreBtn.addEventListener("click", () => {
+            window.location.href = "menu.html";
+          });
+        }
+
+        // 🌀 Re-render on resize
+        window.addEventListener("resize", renderCart);
+
+        // 🟢 Initialize
+        renderCart();
+      });
+
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* Search Bar Functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+    </script>
+  </body>
+</html>

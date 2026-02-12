@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - FoodEase</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: url("https://img.freepik.com/premium-photo/cozy-dark-restaurant-background_87720-57400.jpg")
+          center/cover no-repeat;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .login-form {
+        background: rgba(0, 0, 0, 0.4);
+        color: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        width: 400px;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .login-form h2 {
+        text-align: center;
+        font-size: 1.3rem;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .login-form input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border: none;
+      }
+
+      .login-form button {
+        margin: 10px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        width: 60%;
+        background: linear-gradient(to top, #b12c00 0%, #faa533 100%);
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .login-form button:hover {
+        background: #faa533;
+      }
+
+      .social-login button {
+        display: flex;
+        gap: 10px;
+      }
+
+      .social-login .facebook {
+        background: #3d599a;
+        color: #fff;
+        margin-top: 30px;
+        transition: background 0.3s ease;
+        padding: 12px 0;
+      }
+
+      .social-login .facebook:hover {
+        background: #1e3e62;
+      }
+
+      #google-login {
+        display: flex;
+        justify-content: center;
+        margin: 15px 0 20px;
+      }
+
+      .signup-link {
+        text-align: center;
+        font-size: 0.85rem;
+      }
+
+      .signup-link a {
+        color: #faa533;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .signup-link a:hover {
+        text-decoration: underline;
+      }
+
+      #loginMsg {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="login-form">
+      <h2>Log in</h2>
+
+      <!-- Email/Password Login -->
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required />
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Log in</button>
+      </form>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <button class="facebook" id="fb-login">
+          <i class="fa-brands fa-facebook"></i> Login with Facebook
+        </button>
+        <div id="google-login"></div>
+      </div>
+
+      <div class="signup-link">
+        <p>
+          Don't have an account?
+          <a href="registrationPage.html">Sign up now</a>
+        </p>
+      </div>
+
+      <p id="loginMsg"></p>
+    </div>
+
+    <!-- SDKs -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script
+      async
+      defer
+      crossorigin="anonymous"
+      src="https://connect.facebook.net/en_US/sdk.js"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const loginForm = document.getElementById("loginForm");
+        const loginMsg = document.getElementById("loginMsg");
+
+        // Email/Password login
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("loginEmail").value.trim();
+          const password = document.getElementById("loginPassword").value;
+          const users = JSON.parse(localStorage.getItem("users")) || [];
+
+          const userByEmail = users.find((u) => u.email === email);
+          if (!userByEmail) {
+            loginMsg.textContent = "❌ Email not found. Please sign up first.";
+            loginMsg.style.color = "red";
+            return;
+          }
+          if (userByEmail.password !== password) {
+            loginMsg.textContent = "❌ Incorrect password. Try again.";
+            loginMsg.style.color = "red";
+            return;
+          }
+
+          // Successful login
+          localStorage.setItem("loggedInUser", JSON.stringify(userByEmail));
+          loginMsg.textContent = "✅ Login successful!";
+          loginMsg.style.color = "green";
+          setTimeout(() => (window.location.href = "menu.html"), 1000);
+        });
+
+        // Facebook login
+        window.fbAsyncInit = function () {
+          FB.init({
+            appId: "1192536576306278",
+            cookie: true,
+            xfbml: true,
+            version: "v20.0",
+          });
+        };
+        document.getElementById("fb-login").addEventListener("click", () => {
+          FB.login(
+            (response) => {
+              if (response.status === "connected") {
+                FB.api("/me", { fields: "name,email" }, function (profile) {
+                  const user = {
+                    name: profile.name,
+                    email: profile.email || "No email provided (Facebook)",
+                  };
+                  localStorage.setItem("loggedInUser", JSON.stringify(user));
+                  alert(`Logged in as ${user.name}`);
+                  window.location.href = "menu.html";
+                });
+              } else alert("Facebook login was cancelled.");
+            },
+            { scope: "public_profile,email" }
+          );
+        });
+
+        // Google login
+        window.onload = function () {
+          if (google && google.accounts && google.accounts.id) {
+            google.accounts.id.initialize({
+              client_id:
+                "141676353563-24gv4pk4vb1ejqpkd25u1uan6qhl2nro.apps.googleusercontent.com",
+              callback: handleGoogleLogin,
+            });
+            google.accounts.id.renderButton(
+              document.getElementById("google-login"),
+              {
+                theme: "outline",
+                size: "large",
+                text: "signin_with",
+              }
+            );
+          }
+        };
+
+        function handleGoogleLogin(response) {
+          const data = decodeJwtResponse(response.credential);
+          const user = { name: data.name, email: data.email };
+          localStorage.setItem("loggedInUser", JSON.stringify(user));
+          alert(`Logged in as ${user.name}`);
+          window.location.href = "menu.html";
+        }
+
+        function decodeJwtResponse(token) {
+          const base64Url = token.split(".")[1];
+          const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+          const jsonPayload = decodeURIComponent(
+            atob(base64)
+              .split("")
+              .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+              .join("")
+          );
+          return JSON.parse(jsonPayload);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="Logo" /></a>
+      </div>
+      <div class="icons-container">
+        <a href="cart.html" class="icon-btn">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="count" class="cart-count"></span>
+        </a>
+      </div>
+    </header>
+
+    <div class="profile-container">
+      <div class="profile-header">
+        <div>
+          <img
+            id="profileImage"
+            src="images/default-avatar.png"
+            class="profile-pic"
+            alt="User Photo"
+          />
+          <input
+            type="file"
+            id="uploadImage"
+            accept="image/*"
+            style="display: none"
+          />
+          <label for="uploadImage" class="upload-btn">Change Photo</label>
+        </div>
+        <div class="profile-info">
+          <h3 id="userName">John Doe</h3>
+          <p id="userEmail">johndoe@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <div class="section-title">Personal Details</div>
+        <div class="personal-details">
+          <label>Home Address</label>
+          <input type="text" id="userAddress" disabled />
+
+          <label>Contact Number</label>
+          <input type="text" id="userNumber" disabled />
+
+          <label>Date of Birth</label>
+          <input type="date" id="userBirth" disabled />
+
+          <button id="editBtn">Edit</button>
+          <button id="saveBtn">Save</button>
+        </div>
+      </div>
+
+      <button class="logout-btn" id="logout-btn">Log Out</button>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Elements
+        const userName = document.getElementById("userName");
+        const userEmail = document.getElementById("userEmail");
+        const profileImg = document.getElementById("profileImage");
+        const uploadInput = document.getElementById("uploadImage");
+        const addressInput = document.getElementById("userAddress");
+        const numberInput = document.getElementById("userNumber");
+        const birthInput = document.getElementById("userBirth");
+        const logoutBtn = document.getElementById("logout-btn");
+        const editBtn = document.getElementById("editBtn");
+        const saveBtn = document.getElementById("saveBtn");
+
+        // Load current logged-in user
+        let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        if (!loggedInUser) {
+          alert("Please log in first to view your profile.");
+          window.location.href = "login.html";
+          return;
+        }
+
+        // Function to load user info into profile page
+        const loadUserProfile = () => {
+          userName.textContent = loggedInUser.name || "Unnamed User";
+          userEmail.textContent = loggedInUser.email || "No email found";
+          profileImg.src = loggedInUser.image || "images/default-avatar.png";
+          addressInput.value = loggedInUser.address || "";
+          numberInput.value = loggedInUser.number || "";
+          birthInput.value = loggedInUser.birth || "";
+        };
+
+        loadUserProfile();
+
+        // Upload profile image
+        uploadInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const imageData = event.target.result;
+            profileImg.src = imageData;
+            loggedInUser.image = imageData;
+
+            // Update user in users array
+            const index = users.findIndex(
+              (u) => u.email === loggedInUser.email
+            );
+            if (index !== -1) {
+              users[index] = loggedInUser;
+              localStorage.setItem("users", JSON.stringify(users));
+            }
+
+            // Update loggedInUser
+            localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Enable editing personal details
+        editBtn.addEventListener("click", () => {
+          addressInput.disabled = false;
+          numberInput.disabled = false;
+          birthInput.disabled = false;
+          saveBtn.style.display = "block";
+          editBtn.style.display = "none";
+        });
+
+        // Save personal details
+        saveBtn.addEventListener("click", () => {
+          loggedInUser.address = addressInput.value.trim();
+          loggedInUser.number = numberInput.value.trim();
+          loggedInUser.birth = birthInput.value;
+
+          // Update users array
+          const index = users.findIndex((u) => u.email === loggedInUser.email);
+          if (index !== -1) {
+            users[index] = loggedInUser;
+          } else {
+            users.push(loggedInUser);
+          }
+
+          // Persist
+          localStorage.setItem("users", JSON.stringify(users));
+          localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
+
+          addressInput.disabled = true;
+          numberInput.disabled = true;
+          birthInput.disabled = true;
+          saveBtn.style.display = "none";
+          editBtn.style.display = "block";
+          alert("Personal details saved successfully!");
+        });
+
+        // Logout
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("loggedInUser");
+          alert("You have been logged out.");
+          window.location.href = "index.html";
+        });
+      });
+
+      /* For cart count otder */
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCountBadge = document.getElementById("count");
+
+        // 🛒 Load cart safely from localStorage
+        let cart = [];
+        try {
+          cart = JSON.parse(localStorage.getItem("cart")) || [];
+        } catch {
+          cart = [];
+        }
+
+        // 🔢 Update cart badge
+        const updateCartBadge = () => {
+          const count = cart.reduce(
+            (acc, item) => acc + (parseInt(item.quantity, 10) || 1),
+            0
+          );
+          if (cartCountBadge) {
+            cartCountBadge.textContent = count;
+            cartCountBadge.style.display = count > 0 ? "inline-block" : "none";
+          }
+        };
+
+        updateCartBadge();
+
+        // Optional: update badge if cart changes dynamically on this page
+        window.addEventListener("storage", () => {
+          try {
+            cart = JSON.parse(localStorage.getItem("cart")) || [];
+            updateCartBadge();
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>

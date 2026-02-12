@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration form</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-image: url("https://images.squarespace-cdn.com/content/v1/56a2785c69a91af45e06a188/cfa8468d-62ae-4aa8-9bb9-b3abd57082d4/Restaurant+Photography+-+Exterior+Mood.png?format=1500w");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .registration-form {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        margin: 0 auto;
+        padding: 25px 40px;
+        width: 400px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.4); /* semi-transparent background */
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px); /* for Safari support */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      .registration-form h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        font-size: 1.3rem;
+        font-weight: bold;
+      }
+      .form {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .form input {
+        margin-bottom: 16px;
+        padding: 6px;
+        width: 100%;
+        font-size: 1rem;
+        border-radius: 6px;
+        background: transparent;
+        border: 1px solid #fff;
+        color: #fff;
+      }
+      .form label {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+      .form button {
+        padding: 10px;
+        background: linear-gradient(to bottom, #b12c00 0%, #faa533 100%);
+        border: none;
+        margin-bottom: 20px;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+      .terms-of-service {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 6px;
+        font-size: 0.8rem;
+      }
+      .terms-of-service input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #faa533;
+        cursor: pointer;
+        align-items: center;
+      }
+      .terms-of-service p {
+        margin: 0;
+      }
+      .exist-account {
+        font-size: 0.9rem;
+        text-align: center;
+      }
+      .exist-account a,
+      .terms-of-service a {
+        color: #faa533;
+        text-decoration: none;
+        cursor: pointer;
+        transition: text-decoration 0.3s ease;
+      }
+      .exist-account a:hover,
+      .terms-of-service a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="registration-form">
+      <h2>Create Account</h2>
+
+      <form id="registerForm" class="form">
+        <label>Name:</label>
+        <input type="text" id="regName" placeholder="E.g, John Deo" required />
+
+        <label>Email:</label>
+        <input
+          type="email"
+          id="regEmail"
+          placeholder="johndoe12@gmail.com"
+          required
+        />
+
+        <label>Password:</label>
+        <input
+          type="password"
+          id="regPassword"
+          placeholder="Password"
+          required
+        />
+
+        <div class="terms-of-service">
+          <input type="checkbox" id="agree" required />
+          <p>
+            I agree to all statements in the <a href="#">Terms of service</a>
+          </p>
+        </div>
+
+        <button type="submit">Create Account</button>
+
+        <p class="exist-account">
+          Have already an account? <a href="login.html">Login here</a>
+        </p>
+      </form>
+
+      <p id="registerMsg" style="text-align:center; margin-top:10px;"></p>
+    </div>
+
+    <script>
+      const registerForm = document.getElementById("registerForm");
+      const registerMsg = document.getElementById("registerMsg");
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
+
+        if (!document.getElementById("agree").checked) {
+          registerMsg.textContent =
+            "❌ You must agree to the Terms of Service.";
+          return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        // Check if email already exists
+        if (users.find((u) => u.email === email)) {
+          registerMsg.textContent = "❌ Email is already registered!";
+          return;
+        }
+
+        // Save new user
+        users.push({ name, email, password });
+        localStorage.setItem("users", JSON.stringify(users));
+
+        registerMsg.textContent =
+          "✅ Account created successfully! Redirecting to login...";
+        registerForm.reset();
+
+        // Redirect to login page after 2 seconds
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>

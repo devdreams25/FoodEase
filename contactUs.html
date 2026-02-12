@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="contactUs.css" />
+  </head>
+  <body>
+    <div class="header">
+      <header>
+        <div class="logo">
+          <a href="index.html"><img src="logo.png" alt="FoodEase Logo" /></a>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="contactUs.html" class="active">Contact us</a>
+        </nav>
+        <div class="icons-container">
+          <div class="icons-btn">
+            <!-- Search bar -->
+            <div class="search-container">
+              <input type="text" id="searchInput" placeholder="Search..." />
+              <button type="button" class="icon-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+
+            <!-- Cart Icon -->
+            <a href="cart.html" class="icon-btn"
+              ><i class="fa-solid fa-cart-shopping"></i>
+              <span id="count" class="cart-count"></span
+            ></a>
+
+            <!--Profile Icon-->
+            <a href="#" class="icon-btn" id="profile-icon"
+              ><i class="fa-solid fa-user"></i
+            ></a>
+
+            <!-- Dropdown menu -->
+            <div id="profile-dropdown" class="profile-wrapper">
+              <!-- Content will be filled dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!--Message for No results-->
+      <p
+        id="noResultMsg"
+        style="text-align: center; margin: 20px auto; display: none"
+      >
+        🔍 No results found.
+      </p>
+
+      <!--Headline with background img along with header-->
+      <div class="headline">
+        <h1>Contact Us</h1>
+        <p>
+          We’d love to hear from you! Whether you have a question about your
+          order, feedback about your experience, or simply want to say hello —
+          the <span>FoodEase</span> team is here to help.
+        </p>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="location">
+        <h3>Our Location</h3>
+        <h1>12 Borough Lane, SE1 9GF, London, United Kingdom</h1>
+        <p>
+          We blend comfort, flavor, and style to create a dining experience
+          you’ll always remember.
+        </p>
+        <a href="reservationPage.html" class="booking-link">Book a table now</a>
+      </div>
+
+      <div class="telephone">
+        <h3>telephone reservation</h3>
+        <h1>+44 20 5555 0123</h1>
+        <p>info@foodease.com</p>
+      </div>
+    </div>
+
+    <section class="contact-section">
+      <div class="contact-container">
+        <!--Left side: Google Map-->
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3021.918196879853!2d-73.99260252401274!3d40.739304338295074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9d7eeb0a9%3A0xfdbb4b7d2c3c6e38!2s123%205th%20Ave%2C%20New%20York%2C%20NY%2010010%2C%20USA!5e0!3m2!1sen!2sus!4v1696355555555"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen=""
+            loading=""
+          >
+          </iframe>
+        </div>
+
+        <!--Right side: Contact Form-->
+        <div class="form-container">
+          <h2>Send Us A Message</h2>
+          <p>
+            We’d love to hear from you! Please fill out the form below and we’ll
+            get back to you soon.
+          </p>
+
+          <form action="https://formspree.io/f/xgvryelw" method="POST">
+            <label for="name">Full name:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+
+            <label for="email">Active Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example"
+              required
+            />
+
+            <label for="message">Your message here:</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Write your message."
+              rows="4"
+              required
+            ></textarea>
+
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cartCount = document.getElementById("count");
+        const count = parseInt(localStorage.getItem("cartCount")) || 0;
+
+        if (cartCount) {
+          cartCount.textContent = count;
+          cartCount.style.display = count > 0 ? "inline-block" : "none";
+        }
+      });
+
+      /* For Profile Icon */
+      const profileIcon = document.getElementById("profile-icon");
+      const profileDropdown = document.getElementById("profile-dropdown");
+
+      // Get logged-in user from localStorage
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+      // Update dropdown content
+      const updateProfileDropdown = () => {
+        if (loggedInUser) {
+          profileDropdown.innerHTML = `
+      <p style="font-weight:bold; margin-bottom:5px;">Hello, ${loggedInUser.name}</p>
+      <p style="margin-bottom:5px; font-size:0.9rem;">${loggedInUser.email}</p>
+      <a href="profile.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">My Account</a>
+      <a href="#" id="logout-btn" style="color:red; text-decoration:none;">Log Out</a>
+    `;
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", () => {
+              localStorage.removeItem("loggedInUser");
+              window.location.reload();
+            });
+        } else {
+          profileDropdown.innerHTML = `
+      <a href="login.html" style="display:block; margin-bottom:5px; color:#b12c00; text-decoration:none;">Log In</a>
+      <a href="register.html" style="color:#FAA533; text-decoration:none;">Sign Up</a>
+    `;
+        }
+      };
+
+      // Toggle dropdown on click of profile icon
+      profileIcon.addEventListener("click", (e) => {
+        e.preventDefault();
+        profileDropdown.style.display =
+          profileDropdown.style.display === "block" ? "none" : "block";
+      });
+
+      // Close dropdown if clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !profileIcon.contains(e.target) &&
+          !profileDropdown.contains(e.target)
+        ) {
+          profileDropdown.style.display = "none";
+        }
+      });
+
+      // Render dropdown initially
+      updateProfileDropdown();
+
+      /* For search bar icon functionality */
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.querySelector(".icon-btn");
+        const noResultMsg = document.getElementById("noResultMsg");
+
+        function performSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          noResultMsg.style.display = "none";
+
+          // If input empty
+          if (!query) {
+            noResultMsg.style.display = "block";
+            noResultMsg.textContent = "Please enter a keyword to search.";
+            return;
+          }
+
+          // ✅ Redirect logic for common pages
+          if (query.includes("home")) {
+            window.location.href = "index.html";
+            return;
+          } else if (query.includes("menu")) {
+            window.location.href = "menu.html";
+            return;
+          } else if (
+            query.includes("contact") ||
+            query.includes("contact us")
+          ) {
+            window.location.href = "contactUs.html";
+            return;
+          }
+
+          // If no matching page
+          noResultMsg.style.display = "block";
+          noResultMsg.textContent = '🔍 No results found for "' + query + '".';
+        }
+
+        // Press Enter to search
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            performSearch();
+          }
+        });
+
+        // Click search icon
+        searchBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          performSearch();
+        });
+      });
+    </script>
+  </body>
+</html>
